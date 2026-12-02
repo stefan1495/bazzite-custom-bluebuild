@@ -26,6 +26,7 @@ chmod 0755 /usr/local/bin/mise
 
 git clone --depth 1 --branch "${version}" https://github.com/timmo001/system-bridge.git .
 test "$(git rev-parse HEAD)" = "${commit}"
+git apply /usr/local/share/system-bridge-no-ddc-polling.patch
 mise trust -a
 mise install
 mise run build:all

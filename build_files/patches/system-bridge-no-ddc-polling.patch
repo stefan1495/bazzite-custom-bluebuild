@@ -1,0 +1,24 @@
+diff --git a/data/module/displays/controls_linux.go b/data/module/displays/controls_linux.go
+--- a/data/module/displays/controls_linux.go
++++ b/data/module/displays/controls_linux.go
+@@ -37,6 +37,9 @@ func isInternal(connector string) bool {
+ 	return false
+ }
+ 
++// CleavOS: probing DDC/CI during display refreshes can cause visible stutter.
++const pollExternalDDC = false
++
+ // addControls reads the brightness and power state of each display: from the
+ // backlight for a built-in panel, and over DDC/CI for an external monitor.
+ // monitors is Hyprland's view of the displays, nil without Hyprland.
+@@ -50,6 +53,10 @@ func addControls
+ 			}
+ 			continue
+ 		}
++
++		if !pollExternalDDC {
++			continue
++		}
+ 
+ 		if buses == nil {
+ 			buses = ddcBuses(ctx)

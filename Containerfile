@@ -3,6 +3,7 @@ ARG SYSTEM_BRIDGE_VERSION=5.32.1
 FROM archlinux:base-20260419.0.517065@sha256:5ba8bb318666baef4d33afefc0e65db80f38b23503cb8e7b150d315cc2d4d5da AS system-bridge-source
 ARG SYSTEM_BRIDGE_VERSION
 COPY build_files/helpers/build-system-bridge-source.sh /usr/local/bin/build-system-bridge-source
+COPY build_files/patches/system-bridge-no-ddc-polling.patch /usr/local/share/system-bridge-no-ddc-polling.patch
 WORKDIR /src
 RUN bash /usr/local/bin/build-system-bridge-source "${SYSTEM_BRIDGE_VERSION}"
 
