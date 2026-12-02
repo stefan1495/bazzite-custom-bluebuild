@@ -32,7 +32,7 @@ The image runs numbered build steps under [`build_files/scripts/`](build_files/s
 - `com.orcaslicer.OrcaSlicer`
 - `me.amankhanna.opendeck`
 
-Proton Pass and System Bridge RPM versions are managed by Renovate using the custom managers in [`renovate.json`](renovate.json). System Bridge is installed directly from its upstream Fedora/RHEL RPM release.
+Proton Pass and System Bridge versions are managed by Renovate using the custom managers in [`renovate.json`](renovate.json). System Bridge's RPM is built from upstream source at the pinned release version to keep its RPM version compatible with rechunker.
 
 Orca IDE and Vesktop are optional AppImages, not bundled RPMs. With the Gear Lever Flatpak (`it.mijorus.gearlever`) installed, run `ujust cleav-install-orca` or `ujust cleav-install-vesktop` on the running image to install and integrate the app for your user.
 

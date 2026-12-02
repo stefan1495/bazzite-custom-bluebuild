@@ -9,7 +9,7 @@ dnf5 -y install \
   https://persistent.oaistatic.com/codex-app-prod/linux/rpm/latest/chatgpt.x86_64.rpm \
   https://proton.me/download/mail/linux/ProtonMail-desktop-beta.rpm \
   "$PROTON_PASS_URL" \
-  https://github.com/timmo001/system-bridge/releases/download/5.32.1/system-bridge-5.32.1-1.x86_64.rpm \
+  /run/system-bridge.rpm \
   coolercontrol liquidctl code code-insiders ghostty docker-ce docker-ce-cli \
   containerd.io docker-buildx-plugin docker-compose-plugin podman zsh autofs syncthing \
   alsa-lib portaudio pulseaudio-libs pipewire-libs avahi-compat-libdns_sd \

@@ -16,7 +16,7 @@ CleavOS is a custom Fedora Atomic/bootc image based on `ghcr.io/ublue-os/bazzite
 - `Justfile`: local build and helper commands from `ublue-os/image-template` revision `72e9b7c2fc9bf5a1ba642f99b6d12d7e70de96d9`.
 - `.github/workflows/build.yml`: builds the image, publishes on scheduled/main-branch/manual runs, and signs published images with `SIGNING_SECRET`. Pull requests build without publishing.
 - `cosign.pub`: public key used to verify this image's signatures.
-- `renovate.json`: updates Proton Pass and System Bridge declarations in `build_files/scripts/30-install-packages.sh`.
+- `renovate.json`: updates Proton Pass in `build_files/scripts/30-install-packages.sh` and System Bridge version pins in `Containerfile` and `build_files/helpers/build-system-bridge-source.sh`.
 
 ## Common Commands
 
