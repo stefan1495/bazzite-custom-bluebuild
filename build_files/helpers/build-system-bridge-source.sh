@@ -19,9 +19,9 @@ export MISE_CACHE_DIR=/mise/cache
 export MISE_INSTALL_PATH=/usr/local/bin/mise
 export PATH="/mise/shims:/usr/local/bin:/usr/bin:${PATH}"
 curl --fail --location --silent --show-error \
-  https://github.com/jdx/mise/releases/download/v2026.1.0/mise-v2026.1.0-linux-x64 \
+  https://github.com/jdx/mise/releases/download/v2026.12.1/mise-v2026.12.1-linux-x64 \
   --output /usr/local/bin/mise
-echo 'a0a812c3a87fbaa7792742f6d84c27a175fed44a8f2ab3e900d50479396e840e  /usr/local/bin/mise' | sha256sum --check
+echo '54d8ad3a649752eebefb30d4e9bc6febc9f158fc6f472ff51a38e6a777c3a610  /usr/local/bin/mise' | sha256sum --check
 chmod 0755 /usr/local/bin/mise
 
 git clone --depth 1 --branch "${version}" https://github.com/timmo001/system-bridge.git .
