@@ -2,7 +2,7 @@
 set -euo pipefail
 
 version="${1:?usage: build-system-bridge-source.sh VERSION}"
-source_pin=5.32.1@9caa4d658676cf76337409984393e13a3885547e
+source_pin=5.33.0@81c05211457ddbf084f4f99d21ba67aed91730ba
 pinned_version="${source_pin%@*}"
 commit="${source_pin#*@}"
 if [[ "${version}" != "${pinned_version}" ]]; then
