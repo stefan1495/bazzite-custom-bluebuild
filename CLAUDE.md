@@ -35,6 +35,7 @@ Do not publish, rebase a daily-use installation, or change remote state as part 
 
 ## Making Changes
 
+- Follow the [diagram maintenance rule](AGENTS.md#keep-the-image-diagram-current) when changing image contents or build order.
 - Add or update RPM packages in `build_files/scripts/30-install-packages.sh`; use the corresponding numbered script for repositories, fonts, Flatpaks, services, or release metadata.
 - Keep the numbered build-step order stable. `build_files/build.sh` executes matching scripts in lexical order.
 - Put files intended for `/etc`, `/usr`, or other image paths in `system_files/` using the matching path beneath that directory.
