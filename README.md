@@ -36,6 +36,16 @@ Proton Pass and System Bridge versions are managed by Renovate using the custom 
 
 Orca IDE and Vesktop are optional AppImages, not bundled RPMs. With the Gear Lever Flatpak (`it.mijorus.gearlever`) installed, run `ujust cleav-install-orca` or `ujust cleav-install-vesktop` on the running image to install and integrate the app for your user.
 
+### Moonshine game streaming
+
+The image includes the [Moonshine](https://hgaiser.github.io/moonshine/) RPM. Streaming is off by default. After boot, run this from your desktop account to start Moonshine now and on future boots:
+
+```bash
+sudo systemctl enable --now "moonshine@$USER.service"
+```
+
+Open [the control panel](http://localhost:47990) to pair a client. See the [upstream instructions](https://github.com/hgaiser/moonshine#open-the-firewall) for LAN firewall rules. Do not expose the streaming ports to the internet.
+
 ## Verification
 
 Images are signed with Sigstore Cosign. Verify a published image using the public key in this repository:
