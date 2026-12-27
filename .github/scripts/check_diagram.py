@@ -14,11 +14,12 @@ REVIEWED = "- [x] I reviewed the CleavOS diagram; this PR does not change anythi
 # These Renovate pins are not displayed in the diagram. A change to anything
 # else in the same file still needs review.
 VERSION_PINS = {
-    "Containerfile": rb"^ARG SYSTEM_BRIDGE_VERSION=\d+\.\d+\.\d+$",
-    "build_files/helpers/build-system-bridge-source.sh": rb"^source_pin=\d+\.\d+\.\d+@[0-9a-f]{40}$",
+    "Containerfile": (rb"^ARG SYSTEM_BRIDGE_VERSION=\d+\.\d+\.\d+$",),
+    "build_files/helpers/build-system-bridge-source.sh": (rb"^source_pin=\d+\.\d+\.\d+@[0-9a-f]{40}$",),
     "build_files/scripts/30-install-packages.sh": (
         rb'^PROTON_PASS_URL="https://proton\.me/download/pass/linux/proton-pass-'
-        rb'\d+\.\d+\.\d+-\d+\.x86_64\.rpm"$'
+        rb'\d+\.\d+\.\d+-\d+\.x86_64\.rpm"$',
+        rb'^MOONSHINE_VERSION="v\d+\.\d+\.\d+"\nMOONSHINE_SHA256="[0-9a-f]{64}"$',
     ),
 }
 
@@ -30,11 +31,15 @@ def git(*args):
 def only_pin_updated(base, head, path):
     if path not in VERSION_PINS or git("diff", "--summary", base, head, "--", path):
         return False
-    versions = [
-        re.subn(VERSION_PINS[path], b"<version-pin>", git("show", f"{ref}:{path}"), flags=re.MULTILINE)
-        for ref in (base, head)
-    ]
-    return versions[0] == versions[1] and versions[0][1] == 1
+    versions = []
+    for ref in (base, head):
+        content = git("show", f"{ref}:{path}")
+        for index, pattern in enumerate(VERSION_PINS[path]):
+            content, count = re.subn(pattern, b"<version-pin-%d>" % index, content, flags=re.MULTILINE)
+            if count != 1:
+                return False
+        versions.append(content)
+    return versions[0] == versions[1]
 
 
 def check(base, head, body):
