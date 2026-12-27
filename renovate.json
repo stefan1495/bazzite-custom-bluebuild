@@ -39,6 +39,18 @@
     {
       "customType": "regex",
       "managerFilePatterns": [
+        "/^build_files/scripts/30-install-packages\\.sh$/"
+      ],
+      "matchStrings": [
+        "MOONSHINE_VERSION=\"(?<currentValue>v[0-9]+\\.[0-9]+\\.[0-9]+)\"\\nMOONSHINE_SHA256=\"(?<currentDigest>[a-f0-9]{64})\""
+      ],
+      "datasourceTemplate": "github-release-attachments",
+      "depNameTemplate": "hgaiser/moonshine",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
         "/^Containerfile$/"
       ],
       "matchStrings": [
