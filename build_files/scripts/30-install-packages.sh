@@ -5,8 +5,8 @@ set -euo pipefail
 PROTON_PASS_URL="https://proton.me/download/pass/linux/proton-pass-1.46.0-1.x86_64.rpm"
 
 # Upstream ships an unsigned RPM. Pin its digest from the release's SHA256SUMS.
-MOONSHINE_VERSION="v0.23.0"
-MOONSHINE_SHA256="bf9dbe46cd18a808cc5e5925e9cb2bbeef4ecd1cce824d70b2dc1f612415d5c5"
+MOONSHINE_VERSION="v0.24.0"
+MOONSHINE_SHA256="5114a5ac811405b82c40fa222114e428cac00599f6a07193f9cd5f0fc23be307"
 MOONSHINE_RPM="$(mktemp --suffix=.rpm)"
 trap 'rm -f "$MOONSHINE_RPM"' EXIT
 curl --fail --location --silent --show-error \
